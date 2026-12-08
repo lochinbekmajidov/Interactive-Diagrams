@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BI Platform Login</title>
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-visual">
+      <div class="auth-brand">
+        <div class="auth-brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 30 30" fill="none"><rect x="3" y="15" width="5" height="12" rx="1.4" fill="currentColor" opacity=".75"/><rect x="12.5" y="8" width="5" height="19" rx="1.4" fill="currentColor" opacity=".9"/><rect x="22" y="3" width="5" height="24" rx="1.4" fill="currentColor"/></svg>
+        </div>
+        <span>Analytics Workspace</span>
+      </div>
+      <h1>Secure access to your business intelligence platform.</h1>
+      <p>Track KPIs, monitor performance, collaborate with teams, and turn raw data into clear decisions with confidence.</p>
+      <div class="auth-features">
+        <div class="auth-feature"><div class="auth-brand-mark"><strong>01</strong></div><div><strong>Real-time analytics</strong><span>Live business metrics and AI-driven summaries.</span></div></div>
+        <div class="auth-feature"><div class="auth-brand-mark"><strong>02</strong></div><div><strong>Secure access</strong><span>JWT sessions and role-based permissions.</span></div></div>
+        <div class="auth-feature"><div class="auth-brand-mark"><strong>03</strong></div><div><strong>Team collaboration</strong><span>Shared dashboards and controlled reporting.</span></div></div>
+      </div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-header">
+        <h2>Welcome back</h2>
+        <p class="auth-subtitle">Sign in to continue to the dashboard.</p>
+      </div>
+      <div id="authNotice" class="notice" data-state="info"></div>
+      <form id="loginForm" class="auth-form" method="post" data-mode="login">
+        <div class="auth-field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" placeholder="Enter your username" required>
+        </div>
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Enter your password" required>
+        </div>
+        <div class="auth-actions">
+          <button class="btn" type="submit">Sign In</button>
+          <a href="forgot-password.html">Forgot password?</a>
+        </div>
+      </form>
+      <div class="auth-meta">
+        <span>Need an account?</span>
+        <a href="register.html">Create one</a>
+      </div>
+    </div>
+  </div>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Account</title>
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-visual">
+      <div class="auth-brand">
+        <div class="auth-brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 30 30" fill="none"><rect x="3" y="15" width="5" height="12" rx="1.4" fill="currentColor" opacity=".75"/><rect x="12.5" y="8" width="5" height="19" rx="1.4" fill="currentColor" opacity=".9"/><rect x="22" y="3" width="5" height="24" rx="1.4" fill="currentColor"/></svg>
+        </div>
+        <span>Secure Setup</span>
+      </div>
+      <h1>Build your analytics workspace.</h1>
+      <p>Create an account to access charts, saved reports, data imports, and team dashboards with controlled permissions.</p>
+      <div class="auth-features">
+        <div class="auth-feature"><div class="auth-brand-mark"><strong>01</strong></div><div><strong>Personal profile</strong><span>Control your workspace preferences.</span></div></div>
+        <div class="auth-feature"><div class="auth-brand-mark"><strong>02</strong></div><div><strong>Protected access</strong><span>Strong password rules and JWT-based sessions.</span></div></div>
+        <div class="auth-feature"><div class="auth-brand-mark"><strong>03</strong></div><div><strong>Role-based visibility</strong><span>Manage access as your team grows.</span></div></div>
+      </div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-header">
+        <h2>Create Account</h2>
+        <p class="auth-subtitle">Set up your secure BI profile.</p>
+      </div>
+      <div id="authNotice" class="notice" data-state="info"></div>
+      <form id="registerForm" class="auth-form" method="post" data-mode="register">
+        <div class="auth-field"><label for="fullName">Full name</label><input id="fullName" name="fullName" type="text" placeholder="Your full name" required></div>
+        <div class="auth-field"><label for="registerUsername">Username</label><input id="registerUsername" name="username" type="text" placeholder="Choose a username" required></div>
+        <div class="auth-field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="name@example.com" required></div>
+        <div class="auth-field"><label for="registerPassword">Password</label><input id="registerPassword" name="password" type="password" placeholder="Min. 8 chars, number and symbol" required></div>
+        <div class="auth-actions"><button class="btn" type="submit">Create Account</button><a href="auth.html">Back to login</a></div>
+      </form>
+    </div>
+  </div>
+  <script src="js/auth.js"></script>
+</body>
+</html>

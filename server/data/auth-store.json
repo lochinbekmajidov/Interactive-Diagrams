@@ -1,0 +1,238 @@
+{
+  "users": [
+    {
+      "id": "b7b0c746-cc74-4604-b1e5-bb2809f88874",
+      "username": "alice",
+      "email": "alice@example.com",
+      "fullName": "Alice Johnson",
+      "passwordHash": "$2b$12$RaFqhIq9QliKe8p4pRWyB.dZHPF9xWjXxZZftPxoQv5IE6NuR4bmK",
+      "role": "user",
+      "status": "active",
+      "createdAt": "2026-11-04T11:52:42.781Z",
+      "updatedAt": "2026-11-04T11:52:42.783Z",
+      "lastLoginAt": null
+    },
+    {
+      "id": "913770fe-083c-423b-9904-636b9c6882b3",
+      "username": "bob",
+      "email": "bob@example.com",
+      "fullName": "Bob Smith",
+      "passwordHash": "$2b$12$Mk/8/gIaM1E/SlutKofY1uHOvGCqnUWsiERlNwpOhHobEx0weyG/W",
+      "role": "user",
+      "status": "active",
+      "createdAt": "2026-11-04T11:52:43.427Z",
+      "updatedAt": "2026-11-04T11:52:43.955Z",
+      "lastLoginAt": "2026-11-04T11:52:43.955Z"
+    },
+    {
+      "id": "d2ae934a-a43c-4434-b181-f7f57ccb49fd",
+      "username": "charlie",
+      "email": "charlie@example.com",
+      "fullName": "Charlie Brown",
+      "passwordHash": "$2b$12$NbirXMQ9zwqfGDO6ESkYFuM7VjA2LEvinBoN/yBNfvlKLeaTHnDDG",
+      "role": "user",
+      "status": "active",
+      "createdAt": "2026-11-04T11:52:44.643Z",
+      "updatedAt": "2026-11-04T11:52:45.188Z",
+      "lastLoginAt": "2026-11-04T11:52:45.188Z"
+    },
+    {
+      "id": "e8031dc4-50f1-46f8-9c37-deea9f401204",
+      "username": "alice16a7264b8ef8",
+      "email": "alice16a7264b8ef8@example.com",
+      "fullName": "Alice Johnson",
+      "passwordHash": "$2b$12$h4yPBgANqHdmpDuS5i3Glu2.GNITjs7DtSqNftFH3pQH.fypw2jdm",
+      "role": "user",
+      "status": "active",
+      "createdAt": "2026-11-04T12:01:59.739Z",
+      "updatedAt": "2026-11-04T12:01:59.741Z",
+      "lastLoginAt": null
+    },
+    {
+      "id": "ddb81157-ec98-42e7-84cf-f08a567617d8",
+      "username": "bob16a7264b8ef8",
+      "email": "bob16a7264b8ef8@example.com",
+      "fullName": "Bob Smith",
+      "passwordHash": "$2b$12$Y7/uMhFcgo5x8HGsDuR2zO88MMmSdQ83epEbm83AvAObKJtbjP0ve",
+      "role": "user",
+      "status": "active",
+      "createdAt": "2026-11-04T12:02:00.106Z",
+      "updatedAt": "2026-11-04T12:02:00.480Z",
+      "lastLoginAt": "2026-11-04T12:02:00.480Z"
+    },
+    {
+      "id": "ca81005c-5488-44a1-bf90-e3f6dbc4b36a",
+      "username": "charlie16a7264b8ef8",
+      "email": "charlie16a7264b8ef8@example.com",
+      "fullName": "Charlie Brown",
+      "passwordHash": "$2b$12$pRDIrW1MbE3hFEHfq.qeIuhaGFGYr46vde.lI0p6UIXBvedS7n.Qq",
+      "role": "user",
+      "status": "active",
+      "createdAt": "2026-11-04T12:02:00.881Z",
+      "updatedAt": "2026-11-04T12:02:01.567Z",
+      "lastLoginAt": "2026-11-04T12:02:01.567Z"
+    },
+    {
+      "id": "1a0cdccb-c9a0-40de-b059-eb215d6f0053",
+      "username": "alice4380b95b5347",
+      "email": "alice4380b95b5347@example.com",
+      "fullName": "Alice Johnson",
+      "passwordHash": "$2b$12$4PnI6nmFAadnkOcPiVY.uuyA.1Pd4l9cfekrCstJMRqKSymlJTyK6",
+      "role": "user",
+      "status": "active",
+      "createdAt": "2026-11-04T12:28:09.397Z",
+      "updatedAt": "2026-11-04T12:28:09.398Z",
+      "lastLoginAt": null
+    },
+    {
+      "id": "60697443-4689-4429-b0ac-c4690854470c",
+      "username": "bob4380b95b5347",
+      "email": "bob4380b95b5347@example.com",
+      "fullName": "Bob Smith",
+      "passwordHash": "$2b$12$Kev23VGn2F1kSHGOZMBF/e/SCk0UeYeEFNgOHoSnd0s67H52D/xhC",
+      "role": "user",
+      "status": "active",
+      "createdAt": "2026-11-04T12:28:09.758Z",
+      "updatedAt": "2026-11-04T12:28:10.112Z",
+      "lastLoginAt": "2026-11-04T12:28:10.112Z"
+    },
+    {
+      "id": "8a906607-2bb0-4d66-a05e-b07fb4894088",
+      "username": "charlie4380b95b5347",
+      "email": "charlie4380b95b5347@example.com",
+      "fullName": "Charlie Brown",
+      "passwordHash": "$2b$12$LbNW9Kx4jtvDzUPys9MRxOn71fartJ3YxPpcUTkdpivZeN6eylXZe",
+      "role": "user",
+      "status": "active",
+      "createdAt": "2026-11-04T12:28:10.447Z",
+      "updatedAt": "2026-11-04T12:28:11.094Z",
+      "lastLoginAt": "2026-11-04T12:28:11.094Z"
+    },
+    {
+      "id": "e951506c-7b89-4fd8-8ef5-0796be9a22ae",
+      "username": "admin",
+      "email": "lochinbekmajidov3737@gmail.com",
+      "fullName": "Majidov Lochinbek",
+      "passwordHash": "$2b$12$PLhz2gwjC5EXvuMc.9k/4Ol4SldheVQpnsvfxAZ2Nd.e39CU2Lmmm",
+      "role": "user",
+      "status": "active",
+      "createdAt": "2026-11-04T13:06:25.341Z",
+      "updatedAt": "2026-11-04T13:06:25.341Z",
+      "lastLoginAt": null
+    }
+  ],
+  "sessions": [
+    {
+      "id": "aec631b4-d124-479d-a69f-0c46545b970a",
+      "userId": "913770fe-083c-423b-9904-636b9c6882b3",
+      "jti": "1a9694b5-b973-4a96-ad86-95283afaf045",
+      "expiresAt": "2026-11-05T11:52:43.955Z"
+    },
+    {
+      "id": "81302725-ef6d-4c73-b700-57fddf79c5ae",
+      "userId": "d2ae934a-a43c-4434-b181-f7f57ccb49fd",
+      "jti": "5fb863d3-3834-428c-9f4f-ff6af23a37ef",
+      "expiresAt": "2026-11-05T11:52:45.188Z"
+    },
+    {
+      "id": "9198a029-a094-462d-811e-2006b31b09bf",
+      "userId": "ddb81157-ec98-42e7-84cf-f08a567617d8",
+      "jti": "fbd7d92a-bf0b-497e-ae06-ab6a3ca16ebd",
+      "expiresAt": "2026-11-05T12:02:00.480Z"
+    },
+    {
+      "id": "ab060f12-bf26-4d2f-a127-6d8bf424af2d",
+      "userId": "ca81005c-5488-44a1-bf90-e3f6dbc4b36a",
+      "jti": "2d3e81bb-0e57-44d2-a494-d4318509dbea",
+      "expiresAt": "2026-11-05T12:02:01.567Z"
+    },
+    {
+      "id": "b20c9c98-b108-4d08-b9eb-84753eee5266",
+      "userId": "60697443-4689-4429-b0ac-c4690854470c",
+      "jti": "d7308c5c-4e0d-4525-ae11-4ca1e5e1ab91",
+      "expiresAt": "2026-11-05T12:28:10.112Z"
+    },
+    {
+      "id": "06931d0e-db8e-489e-a9de-fa0da0e877c3",
+      "userId": "8a906607-2bb0-4d66-a05e-b07fb4894088",
+      "jti": "7e73ea75-32ba-468a-a493-fbc119d6a6e9",
+      "expiresAt": "2026-11-05T12:28:11.094Z"
+    }
+  ],
+  "passwordResets": [
+    {
+      "id": "3d47991a-79a5-49e2-93a3-f73328649269",
+      "userId": "d2ae934a-a43c-4434-b181-f7f57ccb49fd",
+      "tokenHash": "5b119bbd8970f5b7f9215b816120b048979a212f13d19eaaef47aca00d1e5d09",
+      "expiresAt": "2026-11-04T12:55:20.157Z"
+    },
+    {
+      "id": "0d218310-4668-4199-8f29-642d0e486d65",
+      "userId": "d2ae934a-a43c-4434-b181-f7f57ccb49fd",
+      "tokenHash": "47ddac72f87313d06bdccad6d32fa183eb5430409b29617c533b4d495498a110",
+      "expiresAt": "2026-11-04T12:58:09.118Z"
+    },
+    {
+      "id": "4fd5b1ae-4ed1-45fc-b964-c9d1a3ba42f2",
+      "userId": "d2ae934a-a43c-4434-b181-f7f57ccb49fd",
+      "tokenHash": "091c8c266fa58a6f7c0552accc40b17951cced07ac30fbe1d879001589a84e4d",
+      "expiresAt": "2026-11-04T13:00:51.052Z"
+    },
+    {
+      "id": "ea16cd78-3d81-4e3f-813e-b90c7d502979",
+      "userId": "ca81005c-5488-44a1-bf90-e3f6dbc4b36a",
+      "tokenHash": "88b2223eea4229e479947be69b0cde14d6810724c9dd3dd01b19f21db235240e",
+      "expiresAt": "2026-11-04T13:02:00.890Z",
+      "usedAt": "2026-11-04T12:02:01.230Z"
+    },
+    {
+      "id": "a9ea713f-7546-4db6-b121-75b8ba4d4886",
+      "userId": "8a906607-2bb0-4d66-a05e-b07fb4894088",
+      "tokenHash": "135e56825248b3dc1f7b30a32ed46dcd82e692604252dcf32e832f78f53ae20e",
+      "expiresAt": "2026-11-04T13:28:10.455Z",
+      "usedAt": "2026-11-04T12:28:10.784Z"
+    },
+    {
+      "id": "c1d35a10-7b18-451c-9d68-78bc27ccedf5",
+      "userId": "913770fe-083c-423b-9904-636b9c6882b3",
+      "tokenHash": "f017a58a55a49aece9e0f7801e9c3bb94a976a9ec474a04fc3d0c463d1e5270c",
+      "expiresAt": "2026-11-04T13:51:09.253Z"
+    },
+    {
+      "id": "b4f44fc9-1584-4a9b-a5fb-234504c18879",
+      "userId": "913770fe-083c-423b-9904-636b9c6882b3",
+      "tokenHash": "e4eb570b2bcb5bb63232e769cb0166d1c6350547946e95eea522bb3331c57893",
+      "expiresAt": "2026-11-04T13:55:27.892Z"
+    },
+    {
+      "id": "9f10004f-da55-4260-9150-23e0d3d2f528",
+      "userId": "913770fe-083c-423b-9904-636b9c6882b3",
+      "tokenHash": "2ddce089b405ad858966dbd47aec9e531075aea380e71cae2746a98049622ef5",
+      "expiresAt": "2026-11-04T13:55:32.401Z"
+    },
+    {
+      "id": "6c8e641a-258a-4ba1-be31-f83dd6634b27",
+      "userId": "913770fe-083c-423b-9904-636b9c6882b3",
+      "tokenHash": "5f994b33a09f16274ea647f20dd0ce76e0f50e73af5a70d2448fbb369e2d1c70",
+      "expiresAt": "2026-11-04T14:04:35.317Z"
+    },
+    {
+      "id": "28fcfe1f-9dd2-409b-89d3-43459e1076a5",
+      "userId": "913770fe-083c-423b-9904-636b9c6882b3",
+      "tokenHash": "9826b3b8e56088f899918f9db9f5c5f2bc6750d742c88dd437dd782e823c9133",
+      "expiresAt": "2026-11-04T14:04:36.965Z"
+    },
+    {
+      "id": "21af0720-a6b3-4138-83ef-e6e4a26406e4",
+      "userId": "913770fe-083c-423b-9904-636b9c6882b3",
+      "tokenHash": "be2aa08da30d30ea4e8ff7e9d64ae1411cf273618772dfc64f3823b0d3804a97",
+      "expiresAt": "2026-11-04T14:04:37.130Z"
+    },
+    {
+      "id": "dbe86164-dcfa-423c-8ff2-e29e33ba865e",
+      "userId": "913770fe-083c-423b-9904-636b9c6882b3",
+      "tokenHash": "43b34d26fe03fdddf2b61af6f1add01419fbc509f0b09ffab1904102562e40d0",
+      "expiresAt": "2026-11-04T14:04:37.290Z"
+    }
+  ]
+}

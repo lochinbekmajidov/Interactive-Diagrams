@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Интерактивные диаграммы</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 30 30" fill="none">
+          <rect x="3" y="15" width="5" height="12" rx="1.4" fill="currentColor" opacity=".45"/>
+          <rect x="12.5" y="8" width="5" height="19" rx="1.4" fill="currentColor" opacity=".7"/>
+          <rect x="22" y="3" width="5" height="24" rx="1.4" fill="currentColor"/>
+        </svg>
+      </div>
+      <div>
+        <span class="eyebrow">Analytics workspace</span>
+        <h1>Интерактивные диаграммы</h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="sr-only" for="dataset">Набор данных</label>
+      <select id="dataset" class="wide-select"></select>
+      <label class="btn primary" for="file">Загрузить CSV / JSON / Excel</label>
+      <input type="file" id="file" accept=".csv,.tsv,.txt,.json,.xlsx,.xls,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" class="sr-only">
+      <button class="btn" id="pngBtn" type="button">Скачать PNG</button>
+      <button class="btn" id="csvBtn" type="button">Скачать CSV</button>
+      <button class="btn" id="pdfBtn" type="button">PDF</button>
+      <button class="btn" id="saveViewBtn" type="button">Сохранить вид</button>
+      <button class="btn" id="restoreViewBtn" type="button">Восстановить</button>
+      <button class="btn" id="themeBtn" type="button" aria-label="Сменить тему оформления">Тема</button>
+      <button class="btn user-btn" id="userBtn" type="button">Гость</button>
+    </div>
+  </header>
+
+  <div class="auth-modal" id="authModal" aria-hidden="true">
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="auth-card-head">
+        <div>
+          <span class="eyebrow">Secure workspace</span>
+          <h2 id="authTitle">Вход в BI-платформу</h2>
+        </div>
+        <button class="btn sm" id="closeAuth" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div class="auth-tabs" role="tablist" aria-label="Вход и регистрация">
+        <button class="auth-tab active" type="button" data-auth-mode="login">Войти</button>
+        <button class="auth-tab" type="button" data-auth-mode="register">Регистрация</button>
+      </div>
+      <form id="authForm" class="auth-form">
+        <label class="field compact"><span>Имя пользователя</span><input id="authUser" name="username" type="text" required></label>
+        <label class="field compact"><span>Пароль</span><input id="authPassword" name="password" type="password" required></label>
+        <button class="btn primary full" id="authSubmit" type="submit">Войти</button>
+      </form>
+    </div>
+  </div>
+
+  <section class="hero-panel" aria-label="Обзор проекта">
+    <div class="hero-copy">
+      <span class="eyebrow">Data exploration</span>
+      <h2>Превращайте таблицы в понятные и убедительные истории.</h2>
+      <p>Загружайте CSV или JSON, просматривайте данные в реальном времени и наблюдайте, как каждая настройка сразу меняет картину.</p>
+    </div>
+    <div class="hero-metrics" aria-label="Ключевые показатели">
+      <div>
+        <span>Типы графиков</span>
+        <strong>5</strong>
+      </div>
+      <div>
+        <span>Быстрая фильтрация</span>
+        <strong>Live</strong>
+      </div>
+      <div>
+        <span>Экспорт</span>
+        <strong>PNG / CSV</strong>
+      </div>
+    </div>
+  </section>
+
+  <div id="msgBox" class="page-msg" aria-live="polite"></div>
+
+  <div class="app">
+    <aside class="rail" aria-label="Навигация и настройки">
+      <section class="panel nav-panel">
+        <div class="panel-header">
+          <h2>Навигация</h2>
+          <span class="status-pill" id="navStatus">Live</span>
+        </div>
+        <nav class="nav-list" aria-label="Основные разделы">
+          <button class="nav-item active" type="button" data-target="overview-panel">
+            <span>Overview</span>
+            <small>Dashboard</small>
+          </button>
+          <button class="nav-item" type="button" data-target="chart-panel">
+            <span>Charts</span>
+            <small>Visualization</small>
+          </button>
+          <button class="nav-item" type="button" data-target="data-panel">
+            <span>Data</span>
+            <small>Explorer</small>
+          </button>
+        </nav>
+      </section>
+
+      <section class="panel profile-panel">
+        <h2>Профиль</h2>
+        <div class="profile-meta">
+          <div class="avatar" id="profileAvatar">U</div>
+          <div>
+            <strong id="profileName">Гость</strong>
+            <small id="profileRole">guest</small>
+          </div>
+        </div>
+        <button class="btn full" id="logoutBtn" type="button">Выйти</button>
+      </section>
+
+      <section class="panel saved-panel">
+        <h2>Сохранённые виды</h2>
+        <div id="savedViews"></div>
+      </section>
+
+      <section class="panel admin-panel" id="adminPanel" hidden>
+        <h2>Админ-панель</h2>
+        <div id="adminUsers"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Диаграмма</h2>
+        <div class="types" id="types" role="group" aria-label="Тип диаграммы"></div>
+        <div class="spacer"></div>
+        <div class="field"><label for="xCol">Ось X</label><select id="xCol"></select></div>
+        <fieldset class="field"><legend>Показатели (ось Y)</legend><div class="checks" id="yChecks"></div></fieldset>
+        <div class="field"><label for="seriesBy">Разбить на серии по</label><select id="seriesBy"></select></div>
+        <div class="field"><label for="agg">Агрегирование</label><select id="agg"></select></div>
+        <div class="field"><label for="sortBy">Порядок категорий</label>
+          <select id="sortBy">
+            <option value="x">По оси X</option>
+            <option value="desc">По значению ↓</option>
+            <option value="asc">По значению ↑</option>
+          </select>
+        </div>
+        <label class="check" id="stackWrap"><input type="checkbox" id="stacked"> Накопление (стопкой)</label>
+      </section>
+      <section class="panel">
+        <h2>Фильтры</h2>
+        <div id="filters"></div>
+        <div class="spacer"></div>
+        <button class="btn sm" id="resetFilters" type="button">Сбросить фильтры</button>
+      </section>
+    </aside>
+
+    <main class="work">
+      <section class="summary-grid" id="overview-panel" aria-label="Ключевые метрики">
+        <article class="kpi-card accent">
+          <div class="kpi-label">Записи</div>
+          <div class="kpi-value" id="kpiRecords">0</div>
+          <div class="kpi-meta" id="kpiRecordsMeta">0 активных строк</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Серии</div>
+          <div class="kpi-value" id="kpiSeries">0</div>
+          <div class="kpi-meta" id="kpiSeriesMeta">0 групп данных</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Качество</div>
+          <div class="kpi-value" id="kpiQuality">0%</div>
+          <div class="kpi-meta" id="kpiQualityMeta">Чистота данных</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Текущая модель</div>
+          <div class="kpi-value small" id="kpiModel">—</div>
+          <div class="kpi-meta" id="kpiModelMeta">Настройки графика</div>
+        </article>
+      </section>
+
+      <section class="insight-card" aria-labelledby="aiTitle">
+        <div class="insight-head">
+          <h3 id="aiTitle">AI Analytics Assistant</h3>
+          <span class="status-pill subtle">Local analysis</span>
+        </div>
+        <ul class="ai-list" id="aiInsights" aria-live="polite"></ul>
+      </section>
+
+      <section class="chart-card" id="chart-panel" aria-labelledby="chartTitle">
+        <div class="chart-head">
+          <div>
+            <h2 id="chartTitle">Диаграмма</h2>
+            <div class="sub" id="chartSub"></div>
+          </div>
+          <div class="zoombar" role="group" aria-label="Масштаб">
+            <button class="btn sm" id="zIn" type="button" aria-label="Приблизить">+</button>
+            <button class="btn sm" id="zOut" type="button" aria-label="Отдалить">−</button>
+            <button class="btn sm" id="zReset" type="button">Сбросить масштаб</button>
+            <button class="btn sm" id="saveChartBtn" type="button">Сохранить вид</button>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Диаграмма"></canvas></div>
+        <p class="hint">Клик по легенде скрывает серию. Масштаб: Ctrl + колесо мыши или щипок, сдвиг: перетаскивание.</p>
+        <dl class="stats" id="stats"></dl>
+        <p class="sr-only" id="chartSummary" aria-live="polite"></p>
+      </section>
+
+      <section class="table-card" id="data-panel" aria-labelledby="tblTitle">
+        <div class="table-tools">
+          <h2 id="tblTitle">Исходные данные</h2>
+          <label class="sr-only" for="search">Поиск по таблице</label>
+          <input type="search" id="search" placeholder="Поиск по таблице">
+        </div>
+        <div class="table-scroll"><table id="tbl"></table></div>
+        <div class="pager">
+          <span id="pageInfo"></span>
+          <button class="btn sm" id="prev" type="button">Назад</button>
+          <button class="btn sm" id="next" type="button">Вперёд</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="drop" id="drop"><div>Отпустите файл, чтобы загрузить данные</div></div>
+  <noscript><p class="msg err">Для работы приложения нужен включённый JavaScript.</p></noscript>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hammer.js/2.0.8/hammer.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-zoom/2.0.1/chartjs-plugin-zoom.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

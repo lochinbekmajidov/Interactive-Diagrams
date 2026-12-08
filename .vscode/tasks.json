@@ -1,0 +1,7 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Запустить приложение", "type": "npm", "script": "start", "problemMatcher": [] },
+    { "label": "Запустить тесты", "type": "npm", "script": "test", "problemMatcher": [], "group": "test" }
+  ]
+}
